@@ -1,0 +1,31 @@
+@use '@infragistics/igniteui-angular/theming' as *;
+
+.date-picker-wrapper {
+  padding: 1rem;
+  max-width: 600px;
+}
+
+$custom-datepicker-theme: calendar-theme(
+  // カレンダーヘッダーの背景色
+  $header-background: green,
+  // カレンダーヘッダーの文字色
+  $header-foreground: red,
+  // カレンダーピッカーの背景色
+  $picker-background: yellow,
+  // カレンダーコンテンツの背景色
+  $content-background: yellow,
+  // 本日の文字色
+  $date-current-foreground: brown,
+  // 本日の背景色
+  $date-current-background: orange,
+  // 次月、前月の矢印部分の色
+  $navigation-color: #2dabe8,
+  // 選択日付の文字色
+  $date-selected-foreground: orange,
+  // 今年/今月、選択された年/月の文字色
+  $ym-current-foreground: #2dabe8
+);
+
+:host ::ng-deep {
+  @include tokens($custom-datepicker-theme);
+}
